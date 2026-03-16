@@ -44,6 +44,7 @@ class FirestoreFeedbackService implements FeedbackService {
         .collection('feedback')
         .where('userId', isEqualTo: userId)
         .orderBy('createdAt', descending: true)
+        .limit(50)
         .snapshots()
         .map((snapshot) => snapshot.docs
             .map((doc) => FeedbackModel.fromJson({...doc.data(), 'id': doc.id}))

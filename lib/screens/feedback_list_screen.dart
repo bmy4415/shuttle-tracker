@@ -41,14 +41,23 @@ class _FeedbackListScreenState extends State<FeedbackListScreen> {
   void _loadFeedbacks() {
     _feedbackSubscription = _feedbackService
         .watchMyFeedbacks(widget.user.id)
-        .listen((feedbacks) {
-      if (mounted) {
-        setState(() {
-          _feedbacks = feedbacks;
-          _isLoading = false;
-        });
-      }
-    });
+        .listen(
+      (feedbacks) {
+        if (mounted) {
+          setState(() {
+            _feedbacks = feedbacks;
+            _isLoading = false;
+          });
+        }
+      },
+      onError: (error) {
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
+      },
+    );
   }
 
   Future<void> _showFeedbackDialog() async {
